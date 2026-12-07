@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/imagine-art/cli/security/advisories/new
+    about: Report security problems privately here, not in a public issue.
+  - name: Account, billing or credits
+    url: https://www.imagine.art/pricing
+    about: Plans and credits. For account help, email support@imagine.art.
