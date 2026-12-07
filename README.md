@@ -5,6 +5,8 @@
 
 The official **ImagineArt CLI** (also searched as "Imagine Art CLI" and "imagine.art MCP"). An AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
 
+![The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path](./assets/demo.gif)
+
 ## Contents
 
 - [What is ImagineArt CLI?](#what-is-imagineart-cli)
@@ -27,7 +29,7 @@ ImagineArt CLI is the command-line tool for [ImagineArt](https://www.imagine.art
 
 ## Install
 
-Requires Node 20 or newer (`node -v`).
+The CLI is published on npm as [`@imagineartofficial/mcp`](https://www.npmjs.com/package/@imagineartofficial/mcp). It requires Node 20 or newer (`node -v`).
 
 ### npm (macOS, Linux, Windows)
 
