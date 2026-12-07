@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square)](https://www.npmjs.com/package/@imagineartofficial/mcp)
 [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 
-The official **ImagineArt CLI** (also searched as "Imagine Art CLI" and "imagine.art MCP"). An AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
+The official **ImagineArt CLI**: an AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
 
 ![The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path](./assets/demo.gif)
 
@@ -63,7 +63,9 @@ imagine login
 imagine image "a red bicycle on a beach at dawn"
 ```
 
-`imagine login` opens your browser to sign in to ImagineArt (no account yet? [sign up free](https://www.imagine.art/?ref=github-cli)). The image downloads to the current folder and its path is printed. Renders use the credits on your ImagineArt account.
+`imagine login` opens your browser to sign in to ImagineArt (no account yet? [sign up free](https://www.imagine.art/?ref=github-cli)). The image downloads to the current folder and its path is printed.
+
+**Cost:** renders use the credits on your ImagineArt account; see [plans and credits](https://www.imagine.art/pricing). `imagine status` shows your balance, and `--dry-run` on `ad` and `fashion` shows the call without spending anything.
 
 To use ImagineArt inside your AI apps as well:
 
@@ -217,7 +219,7 @@ Tokens live in `~/.imagine-mcp/credentials.json` with owner-only permissions and
 npm install -g @imagineartofficial/mcp@latest
 ```
 
-Pin a version:
+What changed in each release: [CHANGELOG.md](./CHANGELOG.md). Pin a version:
 
 ```bash
 npm install -g @imagineartofficial/mcp@0.10.0
@@ -239,7 +241,7 @@ npm uninstall -g @imagineartofficial/mcp
 - **Hermes Agent** needs its MCP extra: `uv tool install 'hermes-agent[mcp]'`. First sign-in must run in a terminal: `hermes mcp login ImagineArt`.
 - **File too large:** reference images are capped at 6 MB each; resize and try again.
 
-Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed.
+Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Related projects
 
@@ -248,4 +250,4 @@ Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.co
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE). This repo holds the docs and installer; the CLI's source is not public, and the MIT license covers the published npm package.
