@@ -18,12 +18,12 @@ If you leave `--model` out, the server picks the default. A ratio, resolution or
 
 ## Contents
 
-- [Image (37)](#image-37)
-- [Video (49)](#video-49)
+- [Image (41)](#image-41)
+- [Video (51)](#video-51)
 - [Audio](#audio)
 - [Upscaling](#upscaling)
 
-## Image (37)
+## Image (41)
 
 Default: `nano-banana-pro`. Free accounts default to `imagine-art-2.0` and can use only the models marked **Free**. Where a model lists several resolutions or quality levels, the first one is its default.
 
@@ -38,6 +38,10 @@ Default: `nano-banana-pro`. Free accounts default to `imagine-art-2.0` and can u
 | `flux-kontext` | 21:9, 16:9, 4:3, 3:2, 1:1, 2:3, 3:4, 9:16, 9:21 | — | — | Edits only: needs a reference image |
 | `gpt-image-1.5` | 1:1, 2:3, 3:2 | — | medium, low, high | Transparent background |
 | `gpt-image-2` | 1:1, 4:3, 3:4, 3:2, 16:9, 9:16, 21:9, 2:3 | 1K, 2K, 4K | low, medium, high | — |
+| `gpt-image-2.5-flare` | 1:1, 4:3, 3:4, 3:2, 16:9, 9:16, 21:9, 2:3, 4:5 | 2K, 1K, 4K | auto, low, medium, high, xhigh, max | Transparent background; Inpainting mask |
+| `gpt-image-2.5-sunburst` | 1:1, 4:3, 3:4, 3:2, 16:9, 9:16, 21:9, 2:3, 4:5 | 2K, 1K, 4K | auto, low, medium, high, xhigh, max | Transparent background; Inpainting mask |
+| `gpt-image-2.6-flare` | 1:1, 4:3, 3:4, 3:2, 16:9, 9:16, 21:9, 2:3, 4:5 | 2K, 1K, 4K | auto, low, medium, high, xhigh, max | Transparent background; Inpainting mask |
+| `gpt-image-2.6-sunburst` | 1:1, 4:3, 3:4, 3:2, 16:9, 9:16, 21:9, 2:3, 4:5 | 2K, 1K, 4K | auto, low, medium, high, xhigh, max | Transparent background; Inpainting mask |
 | `grok-image-2` | 2:1, 20:9, 16:9, 4:3, 3:2, 1:1, 2:3, 3:4, 9:16, 9:20, 1:2, 21:9, 5:2 | 1k, 1.5k, 2k | — | — |
 | `ideogram-v3` | 1:1, 4:3, 3:4, 16:9, 9:16 | — | — | — |
 | `ideogram-v4` | 1:1, 4:3, 3:4, 16:9, 9:16 | — | — | **Free** |
@@ -69,7 +73,7 @@ Default: `nano-banana-pro`. Free accounts default to `imagine-art-2.0` and can u
 
 Any image model can take a reference image (`--image`) for an edit or variation; models without image-to-image fall back to text-to-image.
 
-## Video (49)
+## Video (51)
 
 Default: `ltx-2.3`. Durations are in seconds. Where a model lists several resolutions, the first one is its default. One `--image` animates that still. More than one image, or a video or audio reference, makes a reference-to-video render on the models whose **References** column lists them.
 
@@ -86,6 +90,8 @@ Default: `ltx-2.3`. Durations are in seconds. Where a model lists several resolu
 | `hailuo-02-pro` | none (always uses 16:9) | 6 | none (resolution is ignored) | — | — |
 | `hailuo-2-3-pro` | 16:9 | 6 | 1080p | — | — |
 | `hailuo-2-3-sd` | 16:9 | 6, 10 | 768p | — | — |
+| `happy-wan` | 16:9, 9:16, 1:1, 4:3, 3:4 | 4 through 45 (any whole second) | 480p, 720p, 1080p | image, video, audio (all optional) | — |
+| `happy_horse` | 16:9, 9:16, 1:1, 4:3, 3:4 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 | 720p, 1080p | image (at least one required) | — |
 | `kling-2.5-turbo-pro` | 16:9, 9:16, 1:1 | 5, 10 | none (resolution is ignored) | — | — |
 | `kling-2.6-pro` | 16:9, 9:16, 1:1 | 5, 10 | none (resolution is ignored) | — | — |
 | `kling-3.0-4k` | 16:9, 9:16, 1:1 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 | 4k | — | — |
