@@ -1,13 +1,22 @@
+<div align="center">
+
 # ImagineArt CLI: AI image, video and music generation from your terminal
 
-[![npm](https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square)](https://www.npmjs.com/package/@imagineartofficial/mcp)
-[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
+<img src="./assets/demo.gif" width="100%" alt="The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path">
 
-**Generate images in Claude Code:** run `npx imagineart install claude-code`, type `/mcp` in Claude Code and sign in to ImagineArt, then ask Claude for an image.
+</div>
 
-The official **ImagineArt CLI**: an AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
+<p align="center"><b>Generate images in Claude Code:</b> run <code>npx imagineart install claude-code</code>, type <code>/mcp</code> in Claude Code and sign in to ImagineArt, then ask Claude for an image.</p>
 
-![The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path](./assets/demo.gif)
+```bash
+npx imagineart install
+npm install -g @imagineartofficial/mcp
+```
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@imagineartofficial/mcp"><img src="https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square" alt="npm version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT"></a>
+</p>
 
 ## Contents
 
@@ -22,6 +31,7 @@ The official **ImagineArt CLI**: an AI image generator, text-to-video and text-t
 - [Updating](#updating)
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
+- [Use it in your app](#use-it-in-your-app)
 - [Related projects](#related-projects)
 - [License](#license)
 
@@ -259,13 +269,25 @@ npm uninstall -g @imagineartofficial/mcp
 
 Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
+## Use it in your app
+
+To call ImagineArt from your own app or server, use the [JavaScript SDK](https://github.com/imagine-art/imagine-js) with an API key from the [ImagineArt platform](https://platform.imagine.art/?ref=github-cli):
+
+```bash
+npm i @imagineartofficial/sdk
+```
+
+```ts
+import { Imagine } from "@imagineartofficial/sdk";
+const imagine = new Imagine(); // reads IMAGINE_API_KEY
+const { images } = await imagine.image.generate({ model: "z-image-turbo", input: { prompt: "a red bicycle on a beach at dawn" } });
+```
+
 ## Related projects
 
-- [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-cli): connect ImagineArt to any AI app
-- [@imagineartofficial/mcp on npm](https://www.npmjs.com/package/@imagineartofficial/mcp): the package this repo documents
-- [`npx imagineart`](https://www.npmjs.com/package/imagineart): the same CLI under a short name
-- [ImagineArt Skills](https://github.com/imagine-art/skills): skills that teach Claude, Codex and Cursor to plan and make images, video, ads and sound with ImagineArt
-- [ImagineArt JavaScript SDK](https://github.com/imagine-art/imagine-js): call the ImagineArt API from your own app
+- [ImagineArt Skills](https://github.com/imagine-art/skills): skills that teach Claude Code, Cursor and Codex to plan and make images, video, ads and sound with ImagineArt.
+- [ImagineArt JavaScript SDK](https://github.com/imagine-art/imagine-js): `npm i @imagineartofficial/sdk` calls the ImagineArt API from your own app or server.
+- [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-cli): connect ImagineArt to any AI app.
 
 If this is useful, a star helps us a lot ⭐
 
