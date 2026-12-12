@@ -1,7 +1,8 @@
 # ImagineArt CLI: AI image, video and music generation from your terminal
 
+[![release](https://img.shields.io/github/v/release/imagine-art/cli?style=flat-square)](https://github.com/imagine-art/cli/releases)
 [![npm](https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square)](https://www.npmjs.com/package/@imagineartofficial/mcp)
-[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
+[![license](https://img.shields.io/github/license/imagine-art/cli?style=flat-square)](./LICENSE)
 
 The official **ImagineArt CLI**: an AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
 
@@ -15,6 +16,7 @@ The official **ImagineArt CLI**: an AI image generator, text-to-video and text-t
 - [Install](#install)
 - [Quickstart (60 seconds)](#quickstart-60-seconds)
 - [Examples](#examples)
+- [Models](#models)
 - [Connect your AI apps](#connect-your-ai-apps)
 - [Commands](#commands)
 - [Use it from an agent](#use-it-from-an-agent)
@@ -41,6 +43,14 @@ npm install -g @imagineartofficial/mcp
 ```
 
 This installs three names for the same command: `imagine`, `imagineart` and `imagine-mcp`.
+
+### macOS / Linux: Homebrew
+
+```bash
+brew install imagine-art/tap/imagineart
+```
+
+Installs the same three commands from the [ImagineArt Homebrew tap](https://github.com/imagine-art/homebrew-tap) and pulls in Node if you don't have it. The formula follows each npm release within a few hours.
 
 ### No install: npx
 
@@ -144,6 +154,15 @@ imagine tools video
 imagine call get_balance
 ```
 
+## Models
+
+`imagine image` and `imagine video` take `--model <id>` to choose a specific model; leave it out and the server uses its default. [MODELS.md](./MODELS.md) lists every image and video model with the aspect ratios, durations and resolutions each one accepts, plus the music, speech, sound effect and upscaling options.
+
+```bash
+imagine image "a paper boat on a puddle, macro" --model flux-3
+imagine video "a paper boat drifting down a gutter in the rain" --model veo-3.1 --duration 8
+```
+
 ## Connect your AI apps
 
 `imagine install` detects the AI apps on your machine and adds the ImagineArt MCP server to each. Name apps to pick them (`imagine install cursor codex`), or pass `--all`.
@@ -219,7 +238,8 @@ Tokens live in `~/.imagine-mcp/credentials.json` with owner-only permissions and
 ## Updating
 
 ```bash
-npm install -g @imagineartofficial/mcp@latest
+npm install -g @imagineartofficial/mcp@latest   # npm
+brew upgrade imagineart                         # Homebrew
 ```
 
 What changed in each release: [CHANGELOG.md](./CHANGELOG.md). Pin a version:
@@ -232,7 +252,7 @@ npm install -g @imagineartofficial/mcp@0.10.0
 
 ```bash
 imagine uninstall --all        # remove the MCP server from your AI apps
-npm uninstall -g @imagineartofficial/mcp
+npm uninstall -g @imagineartofficial/mcp     # or: brew uninstall imagineart
 ```
 
 ## Troubleshooting
@@ -266,4 +286,4 @@ One start frame and one prompt, 5 seconds on each of four video models, all with
 
 ## License
 
-[MIT](./LICENSE). This repo holds the docs and installer; the CLI's source is not public, and the MIT license covers the published npm package.
+[MIT](./LICENSE). This repo holds the docs and installer; the CLI's source is not public, and the MIT license covers the published npm package. Open-source packages the CLI depends on, and their licenses, are listed in [THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt).
