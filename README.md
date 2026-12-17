@@ -3,6 +3,8 @@
 [![npm](https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square)](https://www.npmjs.com/package/@imagineartofficial/mcp)
 [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-imagine-art-cli-975d0613/badge.svg)](https://www.tensorblock.co/mcp/servers/github-imagine-art-cli-975d0613)
+
 The official **ImagineArt CLI**: an AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
 
 ⭐ If this is useful, give the repo a star.
