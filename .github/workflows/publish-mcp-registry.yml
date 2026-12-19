@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 env:
-  MCP_PUBLISHER_VERSION: v1.8.28
+  MCP_PUBLISHER_VERSION: v1.8.41
 
 jobs:
   validate:
@@ -56,7 +56,6 @@ jobs:
   publish:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    environment: mcp-registry-publish
     steps:
       - uses: actions/checkout@v7
       - name: Install cosign
