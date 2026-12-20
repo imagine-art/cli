@@ -1,220 +1,225 @@
-# ImagineArt CLI: AI image, video and music generation from your terminal
+<div align="center">
 
-[![npm](https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square)](https://www.npmjs.com/package/@imagineartofficial/mcp)
-[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
+<img src="https://cdn-imagine.vyro.ai/imagine-static-pages/landing-pages-assets/mcp/brand/imagine-logo.svg" width="64" height="64" alt="">
 
-The official **ImagineArt CLI**: an AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
+# ImagineArt CLI
 
-⭐ If this is useful, give the repo a star.
+[![npm version][npm-badge]][npm] [![Node.js 20 or newer][node-badge]][node] [![MIT license][license-badge]](./LICENSE)
 
-![The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path](./assets/demo.gif)
+**Generate AI images, videos and music from your terminal.**<br>Connect the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and other AI apps.
 
-## Contents
+[Quickstart](#quickstart) · [Examples](#examples) · [MCP setup](#set-up-the-imagineart-mcp-server) · [Commands](#commands) · [Automation](#scripts-and-ai-agents) · [Troubleshooting](#troubleshooting)
 
-- [What is ImagineArt CLI?](#what-is-imagineart-cli)
-- [Install](#install)
-- [Quickstart (60 seconds)](#quickstart-60-seconds)
-- [Examples](#examples)
-- [Connect your AI apps](#connect-your-ai-apps)
-- [Commands](#commands)
-- [Use it from an agent](#use-it-from-an-agent)
-- [Environment variables](#environment-variables)
-- [Updating](#updating)
-- [Uninstall](#uninstall)
-- [Troubleshooting](#troubleshooting)
-- [Same prompt, 4 models](#same-prompt-4-models)
-- [Related projects](#related-projects)
-- [License](#license)
+</div>
 
-## What is ImagineArt CLI?
+## Quickstart
 
-ImagineArt CLI is the command-line tool for [ImagineArt](https://www.imagine.art/?ref=github-cli). It does two jobs. It renders images, videos and music straight from your terminal, and it adds the ImagineArt MCP server (`https://mcp.imagine.art`) to the AI apps on your machine so Claude, Cursor, Codex and others can generate for you. Sign in once with your ImagineArt account; there are no keys to copy.
+The official [ImagineArt CLI](https://www.imagine.art/mcp/cli?ref=github-cli) runs on macOS, Linux and Windows with [Node.js 20 or newer][node] and npm. Sign in through your browser with an [ImagineArt account](https://www.imagine.art/?ref=github-cli). You don't need an API key.
 
-## Install
-
-The CLI is published on npm as [`@imagineartofficial/mcp`](https://www.npmjs.com/package/@imagineartofficial/mcp). It requires Node 20 or newer (`node -v`).
-
-### npm (macOS, Linux, Windows)
+Generating media uses [ImagineArt credits](https://www.imagine.art/pricing?ref=github-cli). Check your balance with `imagine status` after signing in.
 
 ```bash
 npm install -g @imagineartofficial/mcp
+imagine login
+imagine image --out bike.png "a red bicycle on a beach at dawn"
 ```
 
-This installs three names for the same command: `imagine`, `imagineart` and `imagine-mcp`.
+The CLI shows progress, saves `bike.png` in the current folder and prints the file path.
 
-### No install: npx
+**Only setting up an AI app?** [Use npx](#set-up-the-imagineart-mcp-server) to connect it without a global install.
+
+![ImagineArt CLI showing render progress and the saved image path in the terminal](./assets/demo.gif)
+
+<details>
+<summary>Other ways to install and run ImagineArt CLI</summary>
+
+The npm package installs three names for the same command, `imagine`, `imagineart` and `imagine-mcp`. To try a command without installing globally, use `npx`.
 
 ```bash
-npx @imagineartofficial/mcp install
+npx -y @imagineartofficial/mcp image --help
 ```
 
-Adds the MCP server to every AI app it finds, without installing the CLI globally.
-
-### macOS / Linux: install script
+On macOS and Linux the [install script](./install.sh) checks your Node.js version and runs the same npm install.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/imagine-art/cli/main/install.sh | sh
 ```
 
-Checks your Node version, runs the npm install above and prints the next steps.
-
-## Quickstart (60 seconds)
-
-```bash
-npm install -g @imagineartofficial/mcp
-imagine login
-imagine image "a red bicycle on a beach at dawn"
-```
-
-`imagine login` opens your browser to sign in to ImagineArt (no account yet? [sign up free](https://www.imagine.art/?ref=github-cli)). The image downloads to the current folder and its path is printed.
-
-**Cost:** renders use the credits on your ImagineArt account; see [plans and credits](https://www.imagine.art/pricing). `imagine status` shows your balance, and `--dry-run` on `ad` and `fashion` shows the call without spending anything.
-
-To use ImagineArt inside your AI apps as well:
-
-```bash
-imagine install
-```
+</details>
 
 ## Examples
 
-### Images
+### Text-to-image and image editing
+
+Generate four variations of a product photo. The CLI saves them as `mug-1.png` through `mug-4.png`.
 
 ```bash
-imagine image "a red bicycle on a beach at dawn" --ratio 16:9
-imagine image "product shot of a ceramic mug, soft light" -n 4 --out mug.png
+imagine image "a blue ceramic mug on oak, soft window light" -n 4 --out mug.png
 ```
 
-### Video
+Use the first result as a reference for a widescreen image.
 
 ```bash
-imagine video "a slow drone shot over a rocky coastline at sunset" --duration 5
-imagine video "make this photo move" --image ./holiday.jpg
+imagine image "keep the mug, add steam and a snowy window" --image mug-1.png --ratio 16:9
 ```
 
-### Music
+### Text-to-video and image-to-video
+
+Start with a prompt, or animate the image from the [quickstart](#quickstart) with `--image`.
 
 ```bash
-imagine music "warm lo-fi hip hop with a dusty piano loop" --duration 30
+imagine video "a drone skims over a rocky coastline at sunset" --duration 5
+imagine video "waves roll past the bicycle as the sun rises" --image bike.png
 ```
 
-Each command queues the work, shows live progress, downloads the results and prints their paths on stdout, one per line, so `for f in $(imagine image "..." -n 4)` works. A single result goes to `./imagine-<id>.png` (or `.mp4`); with `-n 4 --out mug.png` you get `mug-1.png`, `mug-2.png` and so on. `--no-download` prints URLs instead.
+Reference images can be local files or URLs. The CLI uploads local files to ImagineArt, with a **6 MB limit per file**. For video, you can pass multiple references after `--image`.
 
-### Reference images
-
-Anywhere an image is accepted (`--image`, `--avatar-photos`, `--model-photos`), a local file works as well as a URL. You can drag a file onto the terminal.
+### Text-to-music
 
 ```bash
-imagine image "turn this into a neon-lit cyberpunk poster" --image ~/Desktop/mug.png
-imagine video "make this move" --image ./a.jpg ./b.jpg
+imagine music "warm lo-fi hip hop with a dusty piano loop" --duration 30 --out loop.mp3
 ```
 
-Files are capped at 6 MB each.
+### Ad creatives and fashion photography
 
-### Ad studio
+In a terminal, the CLI prompts for missing choices such as the product, presenter, outfit or pose. Preview the settings with `--dry-run`. Remove that flag to spend credits and render.
 
 ```bash
-imagine ad "energetic spot about the headphones" --format UGC
-imagine ad "..." --format UGC --product headphones --avatar Theo --resolution 720p --duration 5
+imagine ad "show how the headphones fold into a travel bag" --format UGC --dry-run
+imagine fashion "hard flash, concrete backdrop" --shoot editorial --dry-run
 ```
 
-Pickers open for anything you leave out, and can create a product or avatar on the spot. `--dry-run` shows the call without spending credits.
+A fashion shoot returns several photos. On `imagine fashion`, `-n` sets the number of shoots.
 
-### Fashion studio
+### Same prompt, 4 models
+
+<p align="center"><img src="https://raw.githubusercontent.com/imagine-art/magi-2-api/main/assets/compare.gif" width="800" alt="Four video models animate the same paper boat from a single starting image"></p>
+
+Each model received the same starting frame and prompt for a five-second video with sound. Use `imagine video` with the model ID below, or omit `--model` to use the server default.
+
+| Video model | CLI option | Prompts, clips, pricing and code |
+| --- | --- | --- |
+| Magi 2 | `--model magi-2` | [Magi 2 API](https://github.com/imagine-art/magi-2-api) |
+| Kling 4 | `--model kling-4.0` | [Kling 4 API](https://github.com/imagine-art/kling-4-api) |
+| Seedance 2.5 | `--model seedance-2.5` | [Seedance 2.5 API](https://github.com/imagine-art/seedance-2.5-api) |
+| MiniMax H3 | `--model minimax-h3` | [MiniMax H3 API](https://github.com/imagine-art/minimax-h3-api) |
+
+## Set up the ImagineArt MCP server
+
+Use the [ImagineArt Model Context Protocol (MCP) server](https://www.imagine.art/mcp?ref=github-cli) to generate media in your AI app. Run the command for your client with Node.js 20 or newer.
+
+### Claude Code
 
 ```bash
-imagine fashion "editorial, hard flash, concrete backdrop" --shoot editorial --model Alina
-imagine fashion "..." --model Alina --outfit "Beige Shirt" --pose none --dry-run
+npx -y @imagineartofficial/mcp install claude-code
 ```
 
-One shoot returns several shots, so `-n` multiplies shoots, not images.
+Type `/mcp` in Claude Code and select ImagineArt to sign in.
 
-### Workspaces
+### Cursor
 
 ```bash
-imagine org                  # picker
-imagine org "ImagineArt"     # by name or id
-imagine org --clear          # back to your primary workspace
+npx -y @imagineartofficial/mcp install cursor
 ```
 
-### Everything else the server can do
+Open Cursor's MCP settings and select ImagineArt to sign in.
+
+### Codex CLI
 
 ```bash
+npx -y @imagineartofficial/mcp install codex
+```
+
+Follow the sign-in prompt if the installer selects the local bridge.
+
+Once connected, try asking Codex to *use ImagineArt to generate a square album cover with a blue ceramic mug on a record player*.
+
+### Supported MCP clients
+
+With the CLI installed, preview changes for the clients you choose.
+
+```bash
+imagine install cursor codex --dry-run
+```
+
+Remove `--dry-run` to apply the changes. Run `imagine install` to configure detected apps. The `--all` flag targets every supported client, including apps the CLI didn't detect.
+
+| App | Install name | Connection | Configuration |
+| --- | --- | --- | --- |
+| Claude Code | `claude-code` | Remote | `claude mcp add` or `~/.claude.json` |
+| Cursor | `cursor` | Remote | `~/.cursor/mcp.json` |
+| OpenAI Codex CLI | `codex` | Automatic | `codex mcp add` or `~/.codex/config.toml` |
+| VS Code | `vscode` | Remote | User `mcp.json` |
+| Windsurf / Devin Desktop | `windsurf` | Remote | `~/.codeium/windsurf/mcp_config.json` |
+| Gemini CLI | `gemini` | Remote | `gemini mcp add` or `~/.gemini/settings.json` |
+| Grok Build | `grok` | Remote | `grok mcp add` or `~/.grok/config.toml` |
+| Hermes Agent | `hermes` | Bridge | `~/.hermes/config.yaml` |
+| OpenClaw | `openclaw` | Bridge | `openclaw mcp add` or `~/.openclaw/openclaw.json` |
+| Cline | `cline` | Bridge | `cline_mcp_settings.json` |
+| Claude Desktop | `claude-desktop` | Manual | Settings → Connectors, or `claude_desktop_config.json` with `--bridge` |
+
+- **Remote** clients connect to `https://mcp.imagine.art` and handle OAuth sign-in.
+- **Bridge** clients run `imagine-mcp serve` locally and use the CLI's sign-in. Use `--bridge` to force this mode. Codex selects the bridge automatically if the server's OAuth settings require it.
+- **Manual** setup prints the steps to add a connector in the app.
+
+The installer uses the app's own `mcp add` command when available. Pass `--file` to edit its configuration file directly.
+
+## Commands
+
+Run `imagine <command> --help` for all options. Available resolutions, durations and aspect ratios depend on the model.
+
+| Command | Purpose | Common options |
+| --- | --- | --- |
+| `imagine image` or `imagine generate` | Create or edit images | `-n`, `--model`, `--ratio`, `--resolution`, `--quality`, `--image` |
+| `imagine video` | Generate a video from text or images | `-n`, `--duration`, `--model`, `--ratio`, `--resolution`, `--image` |
+| `imagine music` | Generate a track | `-n`, `--duration`, `--variation` |
+| `imagine ad` | Make a product ad | `--format`, `--product`, `--avatar`, `--dry-run` |
+| `imagine fashion` | Plan and render a shoot | `--shoot`, `--model`, `--outfit`, `--pose`, `--dry-run` |
+| `imagine login` / `imagine logout` | Sign in or out | `login --no-browser` prints a sign-in URL |
+| `imagine status` | Check your account, workspace and credits | `--json` |
+| `imagine org` or `imagine workspace` | Choose the workspace to bill | `--json`, `--clear` |
+| `imagine install` / `imagine uninstall` | Add or remove the MCP server | `--all`, `--file`, `--dry-run` |
+| `imagine doctor` | Diagnose sign-in, server and client issues | `--json` |
+| `imagine tools` / `imagine call` | Find or invoke a server tool | `--json` |
+| `imagine agent` | Show instructions for AI agents | `--setup` |
+| `imagine serve` | Start the stdio bridge | Usually started by the client |
+
+### Workspaces and tools
+
+Run `imagine org` to choose the workspace to bill. Pass `--org` with a name or ID to override it for one request. Use `imagine org --clear` to return to your primary workspace.
+
+List your workspaces, find video tools or call a tool directly.
+
+```bash
+imagine org --json
 imagine tools video
 imagine call get_balance
 ```
 
-## Connect your AI apps
+## Scripts and AI agents
 
-`imagine install` detects the AI apps on your machine and adds the ImagineArt MCP server to each. Name apps to pick them (`imagine install cursor codex`), or pass `--all`.
-
-| App | Mode | Config written |
-| --- | --- | --- |
-| Claude Code | remote (sign-in in the app) | `claude mcp add`, or `~/.claude.json` |
-| Cursor | remote | `~/.cursor/mcp.json` |
-| Windsurf / Devin Desktop | remote | `~/.codeium/windsurf/mcp_config.json` |
-| OpenAI Codex CLI | bridge | `codex mcp add`, or `~/.codex/config.toml` |
-| VS Code | remote | user `mcp.json` |
-| Gemini CLI | remote | `gemini mcp add`, or `~/.gemini/settings.json` |
-| Hermes Agent | remote | `~/.hermes/config.yaml` |
-| OpenClaw | remote | `openclaw mcp add`, or `~/.openclaw/openclaw.json` |
-| Grok Build | remote | `grok mcp add`, or `~/.grok/config.toml` |
-| Claude Desktop | manual (Settings → Connectors), `--bridge` optional | `claude_desktop_config.json` only with `--bridge` |
-| Cline | bridge | `cline_mcp_settings.json` |
-
-- **Remote:** the app gets the server URL and handles sign-in itself.
-- **Bridge:** the app runs `imagine-mcp serve`, a local process that holds your sign-in and forwards to the server. Force it for any app with `--bridge`.
-- **Manual:** the app only accepts remote servers through its own settings, so `install` prints the steps.
-
-Where an app has its own `mcp add` command, `install` uses it. Pass `--file` to edit the config file directly. `imagine uninstall` removes the server again.
-
-## Commands
-
-| Command | What it does |
-| --- | --- |
-| `image "<prompt>"` | Text-to-image: queue, wait, download. `-n`, `--ratio`, `--model`, `--resolution`, `--quality`, `--image`, `--out`, `--json`. Also `generate`. |
-| `video "<prompt>"` | Text-to-video, same flow. `-n`, `--duration`, `--ratio`, `--model`, `--resolution`, `--image`, `--out`, `--json`. |
-| `music "<prompt>"` | Text-to-music. `-n`, `--duration`, `--variation`. |
-| `ad "<direction>"` | Ad studio: product, avatar, format, hook, setting, then render. `--dry-run`. |
-| `fashion "<direction>"` | Fashion studio: project, model, wardrobe, scene, pose, then shoot. `--dry-run`. |
-| `org [name]` | Choose the workspace to bill. Also `workspace`. |
-| `tools [filter]` / `call <tool> [json]` | List the server's tools; call one directly. |
-| `install [apps...]` | Add the MCP server to your AI apps. `--all`, `--bridge`, `--file`, `--dry-run`, `--json`. |
-| `uninstall [apps...]` | Remove it again. |
-| `doctor` | Server reachability, sign-in state, detected and installed apps. |
-| `login` / `logout` | Sign in or out. |
-| `status` | Sign-in state, workspace, credit balance. `--json`. |
-| `agent` | Print the contract for an AI agent or CI job. |
-| `serve` | Run the local bridge (apps start this themselves). |
-
-## Use it from an agent
-
-`imagine agent` prints a short contract for an AI agent or CI job: what goes to stdout and stderr, exit codes, and which flags each command needs when no picker can open.
-
-`imagine agent --setup` prints a prompt to paste into Claude Code, Codex, Hermes, OpenClaw or any agent with a shell. It walks through the whole setup and stops wherever a person is needed, such as signing in. Without the CLI installed:
+Generation commands print one output path per line to stdout and send progress to stderr. Use `--no-download` for URLs or `--json` for structured output. For example, save the response from a batch of three images.
 
 ```bash
-npx -y @imagineartofficial/mcp agent --setup
+imagine image "a moonlit cabin in the snow" -n 3 --no-download --json > cabin.json
 ```
 
-Tailor it to one app:
+Run `imagine agent` for exit codes and flags for non-interactive scripts. To print a setup prompt for an AI agent, pass `--setup` and an optional [client name](#supported-mcp-clients).
 
 ```bash
-imagine agent --setup claude-code
-imagine agent --setup openclaw
-imagine agent --setup hermes
+npx -y @imagineartofficial/mcp agent --setup claude-code
 ```
 
-## Environment variables
+### Environment variables
 
-| Variable | What it does |
+| Variable | Purpose |
 | --- | --- |
-| `IMAGINE_MCP_TOKEN` | Use a pre-issued token, never written to disk (CI, headless machines). |
-| `IMAGINE_MCP_ORG` | Workspace id to bill; overrides `imagine org`. |
-| `IMAGINE_MCP_HOME` | Where sign-in tokens are stored (default `~/.imagine-mcp`). |
-| `IMAGINE_MCP_PORT` | Local port for the sign-in callback (default `45817`). |
+| `IMAGINE_MCP_TOKEN` | Use a pre-issued token in CI or a headless session. The CLI keeps it in memory. |
+| `IMAGINE_MCP_ORG` | Set the workspace ID for billing. Overrides the saved workspace. |
+| `IMAGINE_MCP_HOME` | Set the credentials directory. Defaults to `~/.imagine-mcp`. |
+| `IMAGINE_MCP_PORT` | Set the local sign-in callback port. Defaults to `45817`. |
 
-Tokens live in `~/.imagine-mcp/credentials.json` with owner-only permissions and refresh automatically.
+Browser sign-in stores tokens in `~/.imagine-mcp/credentials.json` with owner-only permissions. The CLI refreshes them automatically.
 
 ## Updating
 
@@ -222,48 +227,42 @@ Tokens live in `~/.imagine-mcp/credentials.json` with owner-only permissions and
 npm install -g @imagineartofficial/mcp@latest
 ```
 
-What changed in each release: [CHANGELOG.md](./CHANGELOG.md). Pin a version:
-
-```bash
-npm install -g @imagineartofficial/mcp@0.10.0
-```
+See the [changelog](./CHANGELOG.md) for release notes. To pin a version, use `npm install -g @imagineartofficial/mcp@0.10.0`.
 
 ## Uninstall
 
+Remove the MCP connections before uninstalling the CLI. To keep some connections, replace `--all` with the client names you want to remove.
+
 ```bash
-imagine uninstall --all        # remove the MCP server from your AI apps
+imagine uninstall --all
 npm uninstall -g @imagineartofficial/mcp
 ```
 
 ## Troubleshooting
 
-- **Something is not working:** run `imagine doctor` first. It checks the server, your sign-in and every app.
-- **Codex CLI** uses bridge mode for now; `install` sets this up automatically.
-- **Claude Code** first sign-in needs a terminal: `claude mcp login ImagineArt`, or type `/mcp` inside a session.
-- **Claude Desktop** adds remote servers only through Settings → Connectors, so `install` prints those steps. `--bridge` writes a config entry instead.
-- **Hermes Agent** needs its MCP extra: `uv tool install 'hermes-agent[mcp]'`. First sign-in must run in a terminal: `hermes mcp login ImagineArt`.
-- **File too large:** reference images are capped at 6 MB each; resize and try again.
+Start with `imagine doctor`. It checks connectivity, sign-in and installed clients.
 
-Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+- **Claude Desktop** uses Settings → Connectors → Add custom connector. Enter `https://mcp.imagine.art` as the URL and sign in.
+- **Hermes Agent** needs the MCP extra. Run `uv tool install 'hermes-agent[mcp]'`, then `imagine install hermes` and type `/reload-mcp` in a running session.
+- **OpenClaw** needs a gateway restart after setup.
+- **File too large** means a local reference exceeds 6 MB. Resize it and try again.
 
-## Same prompt, 4 models
-
-<p align="center"><img src="https://raw.githubusercontent.com/imagine-art/magi-2-api/main/assets/compare.gif" width="800" alt="One paper boat prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
-
-One start frame and one prompt, 5 seconds on each of four video models, all with sound. Pick one with `--model`: `magi-2`, `kling-4.0`, `seedance-2.5` or `minimax-h3`.
-
-| Model | Repo: example clips, exact prompts, price table, code |
-|---|---|
-| Magi 2 | [imagine-art/magi-2-api](https://github.com/imagine-art/magi-2-api) |
-| Kling 4 | [imagine-art/kling-4-api](https://github.com/imagine-art/kling-4-api) |
-| Seedance 2.5 | [imagine-art/seedance-2.5-api](https://github.com/imagine-art/seedance-2.5-api) |
-| MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) |
+[Report a bug](https://github.com/imagine-art/cli/issues/new?template=bug_report.md) with the failing command and `imagine --version`. Remove tokens and personal details. Follow the [security policy](./SECURITY.md) for private reports.
 
 ## Related projects
 
-- [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-cli): connect ImagineArt to any AI app
-- [@imagineartofficial/mcp on npm](https://www.npmjs.com/package/@imagineartofficial/mcp): the package this repo documents
+- [ImagineArt CLI guide](https://www.imagine.art/mcp/cli?ref=github-cli)
+- [ImagineArt MCP integrations](https://www.imagine.art/mcp?ref=github-cli)
+- [@imagineartofficial/mcp on npm][npm]
+
+If the CLI helps you, [give the repository a star](https://github.com/imagine-art/cli) or [contribute to the docs](./CONTRIBUTING.md).
 
 ## License
 
-[MIT](./LICENSE). This repo holds the docs and installer; the CLI's source is not public, and the MIT license covers the published npm package.
+[MIT](./LICENSE). This repository contains the documentation and installer. The published npm package also uses the MIT license. The CLI source is private.
+
+[npm]: https://www.npmjs.com/package/@imagineartofficial/mcp
+[npm-badge]: https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square
+[node]: https://nodejs.org/
+[node-badge]: https://img.shields.io/badge/Node.js-20%2B-417e38?style=flat-square
+[license-badge]: https://img.shields.io/badge/license-MIT-blue?style=flat-square
