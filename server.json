@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "art.imagine/imagine-art",
   "title": "ImagineArt",
-  "description": "Generate and edit images, videos, music, voice and ads with ImagineArt.",
+  "description": "Create and edit images and videos. Generate music, voiceovers and ads with ImagineArt.",
   "repository": {
     "url": "https://github.com/imagine-art/cli",
     "source": "github"
@@ -11,7 +11,7 @@
   "websiteUrl": "https://www.imagine.art/mcp",
   "icons": [
     {
-      "src": "https://cdn-imagine.vyro.ai/imagine-static-pages/landing-pages-assets/shared/imagine-art-icon-logo.svg",
+      "src": "https://cdn-imagine.vyro.ai/imagine-static-pages/landing-pages-assets/mcp/brand/imagine-logo.svg",
       "mimeType": "image/svg+xml",
       "sizes": ["any"]
     }
@@ -22,6 +22,12 @@
       "identifier": "@imagineartofficial/mcp",
       "version": "0.10.0",
       "runtimeHint": "npx",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-y"
+        }
+      ],
       "packageArguments": [
         {
           "type": "positional",
