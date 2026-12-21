@@ -14,8 +14,9 @@ npm install -g @imagineartofficial/mcp
 ```
 
 <p align="center">
+  <a href="https://github.com/imagine-art/cli/releases"><img src="https://img.shields.io/github/v/release/imagine-art/cli?style=flat-square" alt="release"></a>
   <a href="https://www.npmjs.com/package/@imagineartofficial/mcp"><img src="https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square" alt="npm version"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/imagine-art/cli?style=flat-square" alt="License: MIT"></a>
 </p>
 
 ## Contents
@@ -24,6 +25,7 @@ npm install -g @imagineartofficial/mcp
 - [Install](#install)
 - [Quickstart (60 seconds)](#quickstart-60-seconds)
 - [Examples](#examples)
+- [Models](#models)
 - [Connect your AI apps](#connect-your-ai-apps)
 - [Commands](#commands)
 - [Use it from an agent](#use-it-from-an-agent)
@@ -31,6 +33,7 @@ npm install -g @imagineartofficial/mcp
 - [Updating](#updating)
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
+- [Same prompt, 4 models](#same-prompt-4-models)
 - [Use it in your app](#use-it-in-your-app)
 - [Related projects](#related-projects)
 - [License](#license)
@@ -51,6 +54,14 @@ npm install -g @imagineartofficial/mcp
 
 This installs three names for the same command: `imagine`, `imagineart` and `imagine-mcp`.
 
+### macOS / Linux: Homebrew
+
+```bash
+brew install imagine-art/tap/imagineart
+```
+
+Installs the same three commands from the [ImagineArt Homebrew tap](https://github.com/imagine-art/homebrew-tap) and pulls in Node if you don't have it. The formula follows each npm release within a few hours.
+
 ### No install: npx
 
 ```bash
@@ -58,12 +69,6 @@ npx @imagineartofficial/mcp install
 ```
 
 Adds the MCP server to every AI app it finds, without installing the CLI globally. `npx imagineart install` is a shorter name for the same command.
-
-### Homebrew (macOS, Linux)
-
-```bash
-brew install imagine-art/tap/imagineart
-```
 
 ### macOS / Linux: install script
 
@@ -159,6 +164,15 @@ imagine tools video
 imagine call get_balance
 ```
 
+## Models
+
+`imagine image` and `imagine video` take `--model <id>` to choose a specific model; leave it out and the server uses its default. [MODELS.md](./MODELS.md) lists every image and video model with the aspect ratios, durations and resolutions each one accepts, plus the music, speech, sound effect and upscaling options.
+
+```bash
+imagine image "a paper boat on a puddle, macro" --model flux-3
+imagine video "a paper boat drifting down a gutter in the rain" --model veo-3.1 --duration 8
+```
+
 ## Connect your AI apps
 
 `imagine install` detects the AI apps on your machine and adds the ImagineArt MCP server to each. Name apps to pick them (`imagine install cursor codex`), or pass `--all`.
@@ -171,8 +185,8 @@ imagine call get_balance
 | OpenAI Codex CLI | bridge | `codex mcp add`, or `~/.codex/config.toml` |
 | VS Code | remote | user `mcp.json` |
 | Gemini CLI | remote | `gemini mcp add`, or `~/.gemini/settings.json` |
-| Hermes Agent | remote | `~/.hermes/config.yaml` |
-| OpenClaw | remote | `openclaw mcp add`, or `~/.openclaw/openclaw.json` |
+| Hermes Agent | bridge | `~/.hermes/config.yaml` |
+| OpenClaw | bridge | `openclaw mcp add`, or `~/.openclaw/openclaw.json` |
 | Grok Build | remote | `grok mcp add`, or `~/.grok/config.toml` |
 | Claude Desktop | manual (Settings → Connectors), `--bridge` optional | `claude_desktop_config.json` only with `--bridge` |
 | Cline | bridge | `cline_mcp_settings.json` |
@@ -242,7 +256,8 @@ Tokens live in `~/.imagine-mcp/credentials.json` with owner-only permissions and
 ## Updating
 
 ```bash
-npm install -g @imagineartofficial/mcp@latest
+npm install -g @imagineartofficial/mcp@latest   # npm
+brew upgrade imagineart                         # Homebrew
 ```
 
 What changed in each release: [CHANGELOG.md](./CHANGELOG.md). Pin a version:
@@ -255,7 +270,7 @@ npm install -g @imagineartofficial/mcp@0.10.0
 
 ```bash
 imagine uninstall --all        # remove the MCP server from your AI apps
-npm uninstall -g @imagineartofficial/mcp
+npm uninstall -g @imagineartofficial/mcp     # or: brew uninstall imagineart
 ```
 
 ## Troubleshooting
@@ -268,6 +283,19 @@ npm uninstall -g @imagineartofficial/mcp
 - **File too large:** reference images are capped at 6 MB each; resize and try again.
 
 Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Same prompt, 4 models
+
+<p align="center"><img src="https://raw.githubusercontent.com/imagine-art/magi-2-api/main/assets/compare.gif" width="800" alt="One paper boat prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
+
+One start frame and one prompt, 5 seconds on each of four video models, all with sound. Pick one with `--model`: `magi-2`, `kling-4.0`, `seedance-2.5` or `minimax-h3`.
+
+| Model | Repo: example clips, exact prompts, price table, code |
+|---|---|
+| Magi 2 | [imagine-art/magi-2-api](https://github.com/imagine-art/magi-2-api) |
+| Kling 4 | [imagine-art/kling-4-api](https://github.com/imagine-art/kling-4-api) |
+| Seedance 2.5 | [imagine-art/seedance-2.5-api](https://github.com/imagine-art/seedance-2.5-api) |
+| MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) |
 
 ## Use it in your app
 
@@ -293,4 +321,4 @@ If this is useful, a star helps us a lot ⭐
 
 ## License
 
-[MIT](./LICENSE). This repo holds the docs and installer; the CLI's source is not public, and the MIT license covers the published npm package.
+[MIT](./LICENSE). This repo holds the docs and installer; the CLI's source is not public, and the MIT license covers the published npm package. Open-source packages the CLI depends on, and their licenses, are listed in [THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt).
