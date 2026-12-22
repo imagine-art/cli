@@ -118,7 +118,7 @@ imagine video "make this photo move" --image ./holiday.jpg
 imagine music "warm lo-fi hip hop with a dusty piano loop" --duration 30
 ```
 
-Each command queues the work, shows live progress, downloads the results and prints their paths on stdout, one per line, so `for f in $(imagine image "..." -n 4)` works. A single result goes to `./imagine-<id>.png` (or `.mp4`); with `-n 4 --out mug.png` you get `mug-1.png`, `mug-2.png` and so on. `--no-download` prints URLs instead.
+Each command queues the work, shows live progress, downloads the results and prints their paths on stdout, one per line, so `for f in $(imagine image "..." -n 4)` works. A single result goes to `./imagine-<id>.png` (video: `.mp4`, music: `.mp3`); with `-n 4 --out mug.png` you get `mug-1.png`, `mug-2.png` and so on. `--no-download` prints URLs instead.
 
 ### Reference images
 
