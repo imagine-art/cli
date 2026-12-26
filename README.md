@@ -129,6 +129,12 @@ imagine image "turn this into a neon-lit cyberpunk poster" --image ~/Desktop/mug
 imagine video "make this move" --image ./a.jpg ./b.jpg
 ```
 
+On Windows, write local paths with forward slashes. CLI 0.10.0 drops the backslashes from a path, so `C:\Users\me\mug.png` fails with `Not a file`. That includes a path pasted by dragging a file onto the terminal.
+
+```powershell
+imagine image "turn this into a neon-lit cyberpunk poster" --image C:/Users/me/mug.png
+```
+
 Files are capped at 6 MB each.
 
 ### Ad studio
@@ -280,6 +286,7 @@ npm uninstall -g @imagineartofficial/mcp     # or: brew uninstall imagineart
 - **Claude Code** first sign-in needs a terminal: `claude mcp login ImagineArt`, or type `/mcp` inside a session.
 - **Claude Desktop** adds remote servers only through Settings → Connectors, so `install` prints those steps. `--bridge` writes a config entry instead.
 - **Hermes Agent** needs its MCP extra: `uv tool install 'hermes-agent[mcp]'`. `install` uses bridge mode for Hermes, so sign in with `imagine login`. Only with a remote setup does first sign-in run in a terminal: `hermes mcp login ImagineArt`.
+- **`Not a file` on Windows:** use forward slashes in the image path, such as `C:/Users/me/mug.png`. See [Reference images](#reference-images).
 - **File too large:** reference images are capped at 6 MB each; resize and try again.
 
 Bugs and feature requests: [github.com/imagine-art/cli/issues](https://github.com/imagine-art/cli/issues). Include `imagine --version` and the exact command that failed. Security problems go through [SECURITY.md](./SECURITY.md), not a public issue. To help with the docs, see [CONTRIBUTING.md](./CONTRIBUTING.md).
