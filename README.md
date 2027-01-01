@@ -76,7 +76,7 @@ Adds the MCP server to every AI app it finds, without installing the CLI globall
 curl -fsSL https://raw.githubusercontent.com/imagine-art/cli/main/install.sh | sh
 ```
 
-Checks your Node version, runs the npm install above and prints the next steps.
+Checks your Node version, runs the npm install above and prints the next steps. If your shell would not find `imagine`, or would run an older copy, it says why and what to change.
 
 ## Quickstart (60 seconds)
 
@@ -275,6 +275,7 @@ npm uninstall -g @imagineartofficial/mcp     # or: brew uninstall imagineart
 
 ## Troubleshooting
 
+- **`imagine: command not found` after installing:** npm's global folder is not on your `PATH`. Add `export PATH="$(npm prefix -g)/bin:$PATH"` to your shell's startup file, such as `~/.zshrc`, and open a new terminal.
 - **Something is not working:** run `imagine doctor` first. It checks the server, your sign-in and every app.
 - **Codex CLI** uses bridge mode for now; `install` sets this up automatically.
 - **Claude Code** first sign-in needs a terminal: `claude mcp login ImagineArt`, or type `/mcp` inside a session.

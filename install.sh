@@ -4,16 +4,21 @@
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/imagine-art/cli/main/install.sh | sh
 #
-# All the work happens inside the main function, and main is only called on the very
+# All the work happens inside functions, and main is only called on the very
 # last line. This script is usually piped from curl straight into sh, so sh starts running
 # it while it is still downloading. If the connection drops halfway, sh would run whatever
-# part had arrived. With everything inside main, a cut off download never reaches the
+# part had arrived. With everything inside functions, a cut off download never reaches the
 # line that calls main, so nothing runs at all.
 
 set -e
 
 PKG="@imagineartofficial/mcp"
 MIN_NODE=20
+
+# True when both paths lead to the same folder, also through a symlink.
+same_folder() {
+  [ "$(cd "$1" 2>/dev/null && pwd -P)" = "$(cd "$2" 2>/dev/null && pwd -P)" ]
+}
 
 main() {
   if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
@@ -46,8 +51,35 @@ main() {
     exit 1
   fi
 
+  # npm puts commands in the bin folder of its global prefix. That folder may not be on PATH,
+  # and then a new terminal does not help. Or an older copy, such as one from Homebrew, may come
+  # first on PATH, and then "imagine" would still run the old version. Say which one it is.
+  # On Windows npm uses the prefix itself, without bin.
+  NPM_PREFIX="$(npm prefix -g 2>/dev/null || true)"
+  BIN_DIR="$NPM_PREFIX/bin"
+  if [ ! -f "$BIN_DIR/imagine" ] && [ -f "$NPM_PREFIX/imagine" ]; then
+    BIN_DIR="$NPM_PREFIX"
+  fi
+  FOUND="$(command -v imagine 2>/dev/null || true)"
+
   echo ""
-  echo "Installed: imagine $(imagine --version 2>/dev/null || echo '(open a new terminal if the command is not found)')"
+  if [ ! -f "$BIN_DIR/imagine" ]; then
+    # Nothing to compare with, so report what the shell finds.
+    echo "Installed: imagine $(imagine --version 2>/dev/null || echo '(open a new terminal if the command is not found)')"
+  else
+    echo "Installed: imagine $("$BIN_DIR/imagine" --version 2>/dev/null || echo "in $BIN_DIR")"
+    if [ -z "$FOUND" ]; then
+      echo ""
+      echo "Your shell can't find it yet, because $BIN_DIR is not on your PATH."
+      echo "Run this now, and add it to your shell's startup file (such as ~/.zshrc or ~/.bashrc):"
+      echo "  export PATH=\"$BIN_DIR:\$PATH\""
+    elif ! same_folder "$(dirname "$FOUND")" "$BIN_DIR"; then
+      echo ""
+      echo "Another copy comes first on your PATH, so \"imagine\" runs that one instead:"
+      echo "  $FOUND"
+      echo "Remove it, or put $BIN_DIR earlier on your PATH."
+    fi
+  fi
   echo ""
   echo "Next steps:"
   echo "  imagine login                                  # sign in to ImagineArt"
