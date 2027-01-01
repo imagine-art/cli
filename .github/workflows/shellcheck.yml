@@ -11,3 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: shellcheck --shell=sh install.sh
+      - run: python3 -m unittest discover -s tests

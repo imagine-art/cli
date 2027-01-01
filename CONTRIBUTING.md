@@ -21,7 +21,7 @@ Open an issue describing what you were trying to do and where the CLI got in the
 
 Pull requests are welcome:
 - Keep README examples runnable as written.
-- `install.sh` must stay POSIX `sh`. CI runs ShellCheck on it.
+- `install.sh` must stay POSIX `sh`. CI runs ShellCheck on it, and `python3 -m unittest discover -s tests`, which runs it with a stand-in `node` and `npm` so nothing is installed.
 - For a change to how the CLI behaves, open an issue first, since that code lives elsewhere.
 
 By contributing, you agree your changes are licensed under the [MIT License](./LICENSE), and you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
