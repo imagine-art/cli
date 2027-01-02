@@ -3,6 +3,7 @@
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/imagine-art/cli/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/imagine-art/cli/main/install.sh | sh -s -- --help
 #
 # All the work happens inside the main function, and main is only called on the very
 # last line. This script is usually piped from curl straight into sh, so sh starts running
@@ -15,7 +16,39 @@ set -e
 PKG="@imagineartofficial/mcp"
 MIN_NODE=20
 
+usage() {
+  echo "Usage: install.sh [--help]"
+  echo ""
+  echo "Installs the ImagineArt CLI ($PKG) globally with npm."
+  echo "Run it with no arguments to install, or with --help to print this message."
+}
+
 main() {
+  # Handle arguments before anything else, so --help and unknown arguments
+  # never start an install the user did not ask for.
+  case "$#" in
+    0)
+      ;;
+    1)
+      case "$1" in
+        -h | --help)
+          usage
+          exit 0
+          ;;
+        *)
+          echo "install.sh: unknown argument: $1" >&2
+          usage >&2
+          exit 2
+          ;;
+      esac
+      ;;
+    *)
+      echo "install.sh: unknown arguments: $*" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+
   if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
     echo "ImagineArt CLI needs Node $MIN_NODE or newer, with npm. Install it from https://nodejs.org and run this again." >&2
     exit 1
